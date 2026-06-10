@@ -1,0 +1,158 @@
+.map-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.map-modal-container {
+  width: 100%;
+  max-width: 1000px;
+  height: 85vh;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.map-header {
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-header h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.map-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.map-type-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 15px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.map-type-btn:hover, .map-type-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.close-map-btn {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  transition: transform 0.2s ease;
+}
+
+.close-map-btn:hover {
+  transform: scale(1.1);
+  color: #ef4444;
+}
+
+.map-body {
+  flex: 1;
+  position: relative;
+  background: #000;
+}
+
+.leaflet-container-custom {
+  width: 100%;
+  height: 100%;
+}
+
+.locate-btn {
+  position: absolute;
+  top: 80px;
+  right: 10px;
+  z-index: 1000;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(0,0,0,0.1);
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.locate-btn:hover {
+  background: #f1f5f9;
+  transform: scale(1.05);
+}
+
+.locate-btn.loading {
+  animation: pulse 1.5s infinite;
+  opacity: 0.7;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.map-footer {
+  padding: 12px 25px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.map-footer p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Custom Marker Styling */
+.leaflet-marker-icon {
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+
+@media (max-width: 768px) {
+  .map-modal-container {
+    height: 90vh;
+  }
+  
+  .map-type-btn span {
+    display: none;
+  }
+}
