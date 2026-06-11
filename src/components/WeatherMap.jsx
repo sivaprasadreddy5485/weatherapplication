@@ -18,6 +18,10 @@ let DefaultIcon = L.icon({
 });
 L.Marker.prototype.options.icon = DefaultIcon;
 
+// ✅ India bounding box & center
+const INDIA_BOUNDS = [[6.4627, 68.1097], [35.5133, 97.3953]];
+const INDIA_CENTER = [20.5937, 78.9629];
+
 const WeatherMap = ({ isOpen, onClose, onLocationSelect }) => {
   const [mapType, setMapType] = useState('street'); 
   const [markerPos, setMarkerPos] = useState(null);
@@ -59,8 +63,13 @@ const WeatherMap = ({ isOpen, onClose, onLocationSelect }) => {
       setIsLocating(true);
       navigator.geolocation.getCurrentPosition((pos) => {
         const { latitude, longitude } = pos.coords;
-        map.flyTo([latitude, longitude], 12);
-        setMarkerPos([latitude, longitude]);
+
+        // ✅ Clamp to India bounds before flying
+        const clampedLat = Math.min(Math.max(latitude, INDIA_BOUNDS[0][0]), INDIA_BOUNDS[1][0]);
+        const clampedLng = Math.min(Math.max(longitude, INDIA_BOUNDS[0][1]), INDIA_BOUNDS[1][1]);
+
+        map.flyTo([clampedLat, clampedLng], 12);
+        setMarkerPos([clampedLat, clampedLng]);
         setIsLocating(false);
       }, () => {
         setIsLocating(false);
@@ -88,7 +97,7 @@ const WeatherMap = ({ isOpen, onClose, onLocationSelect }) => {
     <div className="map-modal-overlay fade-in">
       <div className="map-modal-container glassmorphism">
         <div className="map-header">
-          <h3>Explore World Map</h3>
+          <h3>🇮🇳 India Map</h3>
           <div className="map-controls">
             <button 
               className={`map-type-btn ${mapType === 'satellite' ? 'active' : ''}`}
@@ -105,24 +114,32 @@ const WeatherMap = ({ isOpen, onClose, onLocationSelect }) => {
         
         <div className="map-body">
           <MapContainer 
-            center={[20, 0]} 
-            zoom={2} 
+            center={INDIA_CENTER}         // ✅ Centered on India
+            zoom={5}                       // ✅ Zoom level to see full India
+            minZoom={4}                    // ✅ Can't zoom out past India
+            maxZoom={18}
             scrollWheelZoom={true} 
+            maxBounds={INDIA_BOUNDS}       // ✅ Blocks panning outside India
+            maxBoundsViscosity={1.0}       // ✅ Hard wall — no rubber banding
             className="leaflet-container-custom"
           >
             <TileLayer
               attribution='&copy; ESRI & contributors'
               url={mapType === 'street' ? streetUrl : satelliteUrl}
+              bounds={INDIA_BOUNDS}        // ✅ Only loads tiles within India
             />
             {mapType === 'satellite' && (
-              <TileLayer url={labelUrl} />
+              <TileLayer
+                url={labelUrl}
+                bounds={INDIA_BOUNDS}      // ✅ Label tiles also restricted
+              />
             )}
             <MapEvents />
             <LocationButton />
           </MapContainer>
         </div>
         <div className="map-footer">
-          <p>Click anywhere to select a city. Labels are visible in satellite view.</p>
+          <p>Click anywhere in India to select a city.</p>
         </div>
       </div>
     </div>
